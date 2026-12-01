@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens sampled from the reference screenshots (dark theme).
+ * Exposed both as Tailwind colors (bg-panel, text-secondary, ...) and as
+ * plain CSS variables for SVG charts.
+ */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #080a0c; /* top bar, mega menu, outer canvas */
+  --color-page: #0d0e11; /* page container */
+  --color-panel: #121418; /* panels, inputs */
+  --color-elevated: #181b1f; /* popovers, menus, tooltips */
+  --color-hover: #2b2e32;
+  --color-secondary: #24272b; /* secondary button */
+  --color-secondary-hover: #2e3237;
+  --color-weak: #1e2025; /* weak border */
+  --color-medium: #24282d; /* medium border */
+  --color-strong: #3a3d42; /* strong border */
+
+  --color-text: #c2c7ce;
+  --color-strong-text: #d5d9df;
+  --color-muted: #888e98;
+  --color-disabled: #737984;
+  --color-link: #688bd6;
+  --color-maxcontrast: #ffffff;
+
+  --color-accent: #dd8951; /* active nav item text */
+  --color-accent-bg: #271405; /* active nav item bg */
+  --color-orange-a: #f55f3e;
+  --color-orange-b: #ff8833;
+
+  --color-viz-green: #70b95d;
+  --color-viz-red: #e73f54;
+  --color-viz-blue: #5586f0;
+  --color-viz-yellow: #ecc813;
+  --color-viz-purple: #a35ad1;
+  --color-viz-orange: #f08a3e;
+
+  --color-badge-blue: #87a6e5;
+  --color-badge-blue-bg: #121c33;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11';
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Thin, dark scrollbars like the reference. */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #4b4e55 transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #4b4e55;
+  border-radius: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus ring used by inputs/buttons. */
+.focus-ring:focus-visible {
+  outline: 2px solid #3d71d9;
+  outline-offset: 1px;
+}
+
+/* Orange gradient indicator (selected quick range, active tab). */
+.accent-bar {
+  background-image: linear-gradient(0deg, var(--color-orange-a), var(--color-orange-b));
+}
+
+@keyframes spin-once {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-once {
+  animation: spin-once 0.8s linear;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.12s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.18s ease-out;
+}
+
+@keyframes loading-bar {
+  0% {
+    left: -30%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+.panel-loading-bar {
+  position: absolute;
+  top: 0;
+  height: 1px;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, #3d71d9, transparent);
+  animation: loading-bar 0.6s linear infinite;
+}
+
+/* Text panel markdown content */
+.markdown h1 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--color-text);
+}
+.markdown h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 14px;
+  color: var(--color-text);
+}
+.markdown h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.markdown p {
+  margin: 0 0 12px;
+}
+.markdown a {
+  color: var(--color-link);
+}
+.markdown a:hover {
+  text-decoration: underline;
+}
+.markdown ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0 0 12px;
+}
+.markdown code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-weak);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
