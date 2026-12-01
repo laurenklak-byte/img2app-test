@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-canvas text-fg font-sans text-[14px] antialiased;
+  margin: 0;
+}
+* { scrollbar-width: thin; scrollbar-color: #3a3e47 transparent; }
+button { font: inherit; }
+@layer components {
+.btn-icon { @apply inline-flex items-center justify-center h-8 w-8 rounded text-fg hover:bg-white/10 transition-colors; }
+.field { @apply bg-field border border-fieldline rounded h-8 px-2 text-fg outline-none focus:border-accent; }
+}
